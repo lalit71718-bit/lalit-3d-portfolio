@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Move3d, X } from 'lucide-react';
 import { OrbitControls } from '@react-three/drei';
 import SceneCanvas from '../three/SceneCanvas';
+import ProjectShot from './ProjectShot';
 import ProjectScene from '../three/ProjectScene';
 import { lockScroll, unlockScroll } from '../hooks/scroll';
 import { useFinePointer } from '../hooks/useMedia';
@@ -84,6 +85,8 @@ export default function ProjectModal({ project, onClose, onSelect }) {
           <div className="eyebrow" style={{ color: project.accent }}>Project {project.index} · {project.kind}</div>
           <h3 id="modal-title" className="headline metal-text mt-4 pb-2">{project.name}</h3>
           <p className="mt-6 text-lg leading-relaxed text-ice/85">{project.description}</p>
+
+          <ProjectShot project={project} className="mt-8" />
 
           <h4 className="eyebrow mt-10 !text-steel">Focus areas</h4>
           <ul className="mt-4 flex flex-wrap gap-2">

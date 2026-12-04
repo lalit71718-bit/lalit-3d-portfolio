@@ -2,6 +2,16 @@
 
 3D portfolio built with React, Vite, Three.js, React Three Fiber, Drei, Tailwind CSS, Framer Motion, Lenis and Lucide.
 
+**Live site:** https://lalit-3d-portfolio.vercel.app
+
+![Hero section with a 3D robotic core](docs/hero.webp)
+
+| GitContext exhibit | Skills universe |
+|---|---|
+| ![GitContext 3D exhibit](docs/gitcontext.webp) | ![Interactive 3D skills map](docs/skills.webp) |
+
+![Robotics lab with an interactive robot arm simulation](docs/robot.webp)
+
 ## Run
 
 ```bash
@@ -28,7 +38,8 @@ src/
 ## Editing content
 
 Change text, links, skills or projects in `src/data/content.js`. The 3D project
-exhibits are conceptual visualisations, not screenshots of the products.
+exhibits are conceptual visualisations. Real screenshots of the public project
+pages live in `public/shots/`.
 
 ## Performance and accessibility
 

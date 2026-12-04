@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import Reveal from '../components/Reveal';
+import ProjectShot from '../components/ProjectShot';
 import { projects } from '../data/content';
 import { useFinePointer } from '../hooks/useMedia';
 
@@ -111,6 +112,8 @@ function Exhibit({ project, flip, paused, onOpen }) {
             <Maximize2 className="h-3.5 w-3.5" /> Details
           </button>
         </div>
+
+        <ProjectShot project={project} className="mt-8 max-w-sm" />
       </Reveal>
     </article>
   );

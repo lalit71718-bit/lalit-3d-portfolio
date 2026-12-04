@@ -39,6 +39,7 @@ export const projects = [
     linkLabel: 'Open live project',
     host: 'campus-cast-bay.vercel.app',
     accent: '#4d8dff',
+    shot: { src: '/shots/campuscast.webp', caption: 'CampusCast sign-in screen' },
     exhibit: 'A floating digital campus with interconnected information panels and light architectural forms.',
   },
   {
@@ -67,6 +68,7 @@ export const projects = [
     linkLabel: 'Open live project',
     host: 'gitcontext-livid.vercel.app',
     accent: '#8aa8ff',
+    shot: { src: '/shots/gitcontext.webp', caption: 'GitContext log-in screen' },
     exhibit: 'A code universe: a knowledge graph with retrieval paths lighting up around floating code fragments.',
   },
   {
@@ -81,6 +83,7 @@ export const projects = [
     linkLabel: 'Open live project',
     host: 'verishield-ai-web.vercel.app',
     accent: '#5ff0e0',
+    shot: { src: '/shots/truthlens.webp', caption: 'Meeting Guard page, shown on the site as VeriShield AI' },
     exhibit: 'A verification chamber that sweeps a scanning plane through layers of visual data.',
   },
 ];
