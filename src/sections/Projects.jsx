@@ -30,7 +30,7 @@ function Exhibit({ project, flip, paused, onOpen }) {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute top-4 font-display text-[clamp(8rem,24vw,22rem)] leading-none font-bold text-transparent transition-all duration-700 ${flip ? 'left-0' : 'right-0'}`}
-        style={{ WebkitTextStroke: `1px ${hover ? project.accent + '55' : '#8b98ac1c'}` }}
+        style={{ WebkitTextStroke: `1px ${hover ? project.accent + '55' : '#16130f1c'}` }}
       >
         {project.index}
       </div>
@@ -74,7 +74,7 @@ function Exhibit({ project, flip, paused, onOpen }) {
           {project.name}
         </h3>
 
-        <motion.p className="mt-5 max-w-lg leading-relaxed text-steel" initial={false} animate={{ color: on ? '#c3cfe0' : '#8b98ac' }}>
+        <motion.p className="mt-5 max-w-lg leading-relaxed text-muted" initial={false} animate={{ color: on ? '#2c2821' : '#575045' }}>
           {project.description}
         </motion.p>
 
@@ -82,7 +82,7 @@ function Exhibit({ project, flip, paused, onOpen }) {
           {project.focus.map((f, i) => (
             <motion.li
               key={f}
-              className="glass rounded-full px-3 py-1.5 text-xs"
+              className="glass rounded-md px-3 py-1.5 text-xs"
               initial={false}
               animate={{ opacity: on ? 1 : 0, y: on ? 0 : 10 }}
               transition={{ delay: on ? i * 0.06 : 0 }}
@@ -97,18 +97,18 @@ function Exhibit({ project, flip, paused, onOpen }) {
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center gap-3 rounded-full border px-6 py-3.5 text-sm font-semibold transition-all duration-500"
+            className="group flex items-center gap-3 rounded-md border px-6 py-3.5 text-sm font-semibold transition-all duration-500"
             style={{
               borderColor: project.accent,
               background: on ? project.accent : 'transparent',
-              color: on ? '#05070a' : '#e9eff8',
+              color: on ? '#ffffff' : '#16130f',
               boxShadow: hover ? `0 0 40px -8px ${project.accent}` : 'none',
             }}
           >
             {project.linkLabel}
             <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
-          <button onClick={() => onOpen(project)} className="glass flex items-center gap-2.5 rounded-full px-5 py-3.5 text-sm hover:border-white/30">
+          <button onClick={() => onOpen(project)} className="glass flex items-center gap-2.5 rounded-md px-5 py-3.5 text-sm hover:border-ink/30">
             <Maximize2 className="h-3.5 w-3.5" /> Details
           </button>
         </div>
@@ -129,19 +129,19 @@ export default function Projects() {
           Four builds, four exhibits. Hover to wake each one up, open it for the full presentation, or go straight to the project.
         </SectionHeader>
 
-        <nav aria-label="Projects" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8 md:grid-cols-4">
+        <nav aria-label="Projects" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ink/8 bg-ink/8 md:grid-cols-4">
           {projects.map((p) => (
-            <button key={p.id} onClick={() => setSelected(p)} className="group bg-graphite px-5 py-4 text-left transition hover:bg-[#111826]">
+            <button key={p.id} onClick={() => setSelected(p)} className="group bg-panel px-5 py-4 text-left transition hover:bg-[#fffbf3]">
               <span className="font-mono text-[0.65rem]" style={{ color: p.accent }}>{p.index}</span>
               <span className="mt-1 flex items-center justify-between font-display text-base">
                 {p.name}
-                <Maximize2 className="h-3.5 w-3.5 text-steel opacity-0 transition group-hover:opacity-100" />
+                <Maximize2 className="h-3.5 w-3.5 text-muted opacity-0 transition group-hover:opacity-100" />
               </span>
             </button>
           ))}
         </nav>
 
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-ink/5">
           {projects.map((p, i) => (
             <Exhibit key={p.id} project={p} flip={i % 2 === 1} paused={!!selected} onOpen={setSelected} />
           ))}

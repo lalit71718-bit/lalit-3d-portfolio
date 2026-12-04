@@ -14,16 +14,16 @@ export default function SectionTransition({ code, label }) {
     <div ref={ref} className="relative flex h-40 items-center overflow-hidden md:h-56" aria-hidden="true">
       <div className="shell">
         <div className="relative">
-          <motion.div className="h-px origin-center bg-gradient-to-r from-transparent via-electric/70 to-transparent" style={{ scaleX: scale }} />
-          <motion.div className="absolute -top-8 h-16 w-px bg-gradient-to-b from-transparent via-cyan to-transparent" style={{ left: head, opacity }} />
+          <motion.div className="h-px origin-center bg-gradient-to-r from-transparent via-accent/70 to-transparent" style={{ scaleX: scale }} />
+          <motion.div className="absolute -top-8 h-16 w-px bg-gradient-to-b from-transparent via-signal to-transparent" style={{ left: head, opacity }} />
         </div>
-        <motion.div className="mt-4 flex justify-between px-8 font-mono text-[0.62rem] tracking-[0.35em] text-steel uppercase" style={{ x: drift, opacity }}>
+        <motion.div className="mt-4 flex justify-between px-8 font-mono text-[0.62rem] tracking-[0.35em] text-muted uppercase" style={{ x: drift, opacity }}>
           <span>{code}</span>
           <span>{label}</span>
         </motion.div>
         <div className="mt-3 flex justify-center gap-1">
           {Array.from({ length: 24 }, (_, i) => (
-            <motion.span key={i} className="h-2 w-px bg-steel/40" style={{ scaleY: scale }} />
+            <motion.span key={i} className="h-2 w-px bg-muted/40" style={{ scaleY: scale }} />
           ))}
         </div>
       </div>

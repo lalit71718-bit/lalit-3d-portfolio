@@ -7,9 +7,10 @@ import { solveIK, DIM } from './ik';
 import { JOINTS } from '../data/robot';
 import { useReducedMotionPref } from '../hooks/useMedia';
 
-const STEEL = { color: '#a8b6cc', metalness: 0.96, roughness: 0.24 };
-const SHELL = { color: '#2b3750', metalness: 0.82, roughness: 0.34 };
-const BLACK = { color: '#0e131c', metalness: 0.8, roughness: 0.42 };
+const STEEL = { color: '#c0bbb4', metalness: 0.96, roughness: 0.24 };
+const SHELL = { color: '#443f37', metalness: 0.82, roughness: 0.34 };
+const BLACK = { color: '#171513', metalness: 0.8, roughness: 0.42 };
+const PAINT = { color: '#ff5208', metalness: 0.42, roughness: 0.36 };
 const RAD = THREE.MathUtils.degToRad;
 
 const Mat = ({ m }) => <meshStandardMaterial {...m} />;
@@ -30,7 +31,7 @@ function Motor({ r, w }) {
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, s * 0.028, 0]}>
             <torusGeometry args={[r * 0.52, 0.011, 8, 48]} />
-            <meshBasicMaterial color="#7de7ff" toneMapped={false} />
+            <meshBasicMaterial color="#ffb000" toneMapped={false} />
           </mesh>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <mesh key={i} position={[Math.cos(i * 1.047) * r * 0.68, s * 0.032, Math.sin(i * 1.047) * r * 0.68]}>
@@ -51,11 +52,11 @@ function Segment({ length, gap, depth }) {
       {[-gap, gap].map((x) => (
         <group key={x} position={[x, length / 2, 0]}>
           <RoundedBox args={[0.085, length * 0.86, depth]} radius={0.035}>
-            <Mat m={STEEL} />
+            <Mat m={PAINT} />
           </RoundedBox>
           <mesh position={[Math.sign(x) * 0.047, 0, 0]}>
             <boxGeometry args={[0.012, length * 0.56, 0.032]} />
-            <meshBasicMaterial color="#3b8bff" toneMapped={false} />
+            <meshBasicMaterial color="#ff5a1f" toneMapped={false} />
           </mesh>
         </group>
       ))}
@@ -79,7 +80,7 @@ function Cable({ points }) {
   return (
     <mesh>
       <tubeGeometry args={[curve, 32, 0.022, 8, false]} />
-      <meshStandardMaterial color="#05080e" metalness={0.3} roughness={0.6} />
+      <meshStandardMaterial color="#0b0a08" metalness={0.3} roughness={0.6} />
     </mesh>
   );
 }
@@ -174,14 +175,14 @@ export default function RobotArm({ mode, grip, manual, pose, readouts, sliders }
       </mesh>
       <mesh position={[0, 0.19, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.63, 0.016, 8, 96]} />
-        <meshBasicMaterial color="#3b8bff" toneMapped={false} />
+        <meshBasicMaterial color="#ff5a1f" toneMapped={false} />
       </mesh>
 
       <group ref={base}>
         {/* J1 turntable and shoulder yoke */}
         <mesh position={[0, 0.34, 0]}>
           <cylinderGeometry args={[0.5, 0.58, 0.3, 40]} />
-          <Mat m={STEEL} />
+          <Mat m={PAINT} />
         </mesh>
         <mesh position={[0, 0.52, 0]}>
           <cylinderGeometry args={[0.4, 0.46, 0.08, 40]} />
@@ -189,7 +190,7 @@ export default function RobotArm({ mode, grip, manual, pose, readouts, sliders }
         </mesh>
         {[-0.34, 0.34].map((x) => (
           <RoundedBox key={x} args={[0.13, 0.55, 0.5]} radius={0.05} position={[x, 0.76, 0]}>
-            <Mat m={SHELL} />
+            <Mat m={PAINT} />
           </RoundedBox>
         ))}
         <RoundedBox args={[0.44, 0.3, 0.24]} radius={0.05} position={[0, 0.72, -0.4]}>
@@ -216,7 +217,7 @@ export default function RobotArm({ mode, grip, manual, pose, readouts, sliders }
                 </mesh>
                 <mesh position={[0, 0.27, 0]} rotation={[Math.PI / 2, 0, 0]}>
                   <torusGeometry args={[0.115, 0.01, 8, 40]} />
-                  <meshBasicMaterial color="#7de7ff" toneMapped={false} />
+                  <meshBasicMaterial color="#ffb000" toneMapped={false} />
                 </mesh>
                 <RoundedBox args={[0.48, 0.11, 0.18]} radius={0.03} position={[0, 0.35, 0]}>
                   <Mat m={BLACK} />
@@ -231,7 +232,7 @@ export default function RobotArm({ mode, grip, manual, pose, readouts, sliders }
                     </RoundedBox>
                   </group>
                 ))}
-                <Glow ref={gripGlow} position={[0, DIM.tool, 0]} size={0.55} opacity={0.3} color="#7de7ff" />
+                <Glow ref={gripGlow} position={[0, DIM.tool, 0]} size={0.55} opacity={0.3} color="#ffb000" />
               </group>
             </group>
           </group>
@@ -241,12 +242,12 @@ export default function RobotArm({ mode, grip, manual, pose, readouts, sliders }
       <group ref={reticle}>
         <mesh>
           <ringGeometry args={[0.17, 0.182, 48]} />
-          <meshBasicMaterial color="#7de7ff" transparent opacity={0.8} depthTest={false} />
+          <meshBasicMaterial color="#ffb000" transparent opacity={0.8} depthTest={false} />
         </mesh>
         {[0, 1, 2, 3].map((i) => (
           <mesh key={i} rotation={[0, 0, (i * Math.PI) / 2]} position={[Math.cos((i * Math.PI) / 2) * 0.25, Math.sin((i * Math.PI) / 2) * 0.25, 0]}>
             <planeGeometry args={[0.09, 0.012]} />
-            <meshBasicMaterial color="#7de7ff" transparent opacity={0.8} depthTest={false} />
+            <meshBasicMaterial color="#ffb000" transparent opacity={0.8} depthTest={false} />
           </mesh>
         ))}
       </group>

@@ -3,8 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Glow, ease, pointer } from './common';
 
-const STEEL = { color: '#9aa8bd', metalness: 0.96, roughness: 0.26 };
-const GRAPHITE = { color: '#2a3342', metalness: 0.9, roughness: 0.38 };
+const STEEL = { color: '#b2ada5', metalness: 0.96, roughness: 0.26 };
+const GRAPHITE = { color: '#3a3732', metalness: 0.9, roughness: 0.38 };
 
 /** Turns each face of an icosphere into its own bevelled armour plate. */
 function usePlates(radius) {
@@ -26,7 +26,7 @@ function usePlates(radius) {
       }
       const geometry = new THREE.BufferGeometry().setFromPoints(tris);
       geometry.computeVertexNormals();
-      plates.push({ geometry, centre, normal, phase: centre.x * 1.7 + centre.y * 2.3 + centre.z, dark: f % 3 === 0 });
+      plates.push({ geometry, centre, normal, phase: centre.x * 1.7 + centre.y * 2.3 + centre.z, dark: f % 3 === 0, paint: f % 7 === 2 });
     }
     base.dispose();
     return plates;
@@ -55,7 +55,7 @@ function Ticks({ radius, count, color }) {
   );
 }
 
-function Ring({ radius, ticks, arc = 1.2, glow = '#3b8bff' }) {
+function Ring({ radius, ticks, arc = 1.2, glow = '#ff5a1f' }) {
   return (
     <group>
       <mesh>
@@ -72,7 +72,7 @@ function Ring({ radius, ticks, arc = 1.2, glow = '#3b8bff' }) {
           <meshBasicMaterial color={glow} toneMapped={false} />
         </mesh>
       ))}
-      <Ticks radius={radius + 0.085} count={ticks} color="#56647a" />
+      <Ticks radius={radius + 0.085} count={ticks} color="#6e6962" />
       {/* Pivot hubs that visually couple this ring to its neighbour */}
       {[-1, 1].map((s) => (
         <group key={s} position={[s * radius, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
@@ -137,29 +137,29 @@ export default function RoboticCore() {
   return (
     <group ref={root}>
       <Glow size={5.6} opacity={0.42} />
-      <Glow size={2.4} opacity={0.7} color="#7de7ff" />
+      <Glow size={2.4} opacity={0.7} color="#ffb000" />
       <group ref={spin}>
         <group ref={heart}>
           <mesh>
             <sphereGeometry args={[0.46, 48, 48]} />
-            <meshStandardMaterial color="#0d2d66" emissive="#1c6bff" emissiveIntensity={1.7} roughness={0.35} />
+            <meshStandardMaterial color="#5c1b04" emissive="#ff4a0d" emissiveIntensity={1.7} roughness={0.35} />
           </mesh>
           <mesh>
             <icosahedronGeometry args={[0.55, 2]} />
-            <meshBasicMaterial color="#bff2ff" wireframe transparent opacity={0.35} />
+            <meshBasicMaterial color="#efe3cf" wireframe transparent opacity={0.35} />
           </mesh>
         </group>
-        <pointLight color="#3b8bff" intensity={9} distance={7} />
+        <pointLight color="#ff5a1f" intensity={9} distance={7} />
         <group ref={cage}>
           <mesh>
             <icosahedronGeometry args={[0.8, 0]} />
-            <meshBasicMaterial color="#6fb7ff" wireframe transparent opacity={0.45} />
+            <meshBasicMaterial color="#e8c98f" wireframe transparent opacity={0.45} />
           </mesh>
         </group>
         <group ref={shell}>
           {plates.map((p, i) => (
             <mesh key={i} geometry={p.geometry} position={p.centre}>
-              <meshStandardMaterial {...(p.dark ? GRAPHITE : STEEL)} flatShading side={THREE.DoubleSide} />
+              <meshStandardMaterial {...(p.paint ? { color: '#ff5208', metalness: 0.5, roughness: 0.34 } : p.dark ? GRAPHITE : STEEL)} flatShading side={THREE.DoubleSide} />
             </mesh>
           ))}
         </group>
@@ -168,7 +168,7 @@ export default function RoboticCore() {
           <Ring radius={1.55} ticks={60} />
         </group>
         <group ref={r2}>
-          <Ring radius={1.92} ticks={72} arc={0.8} glow="#7de7ff" />
+          <Ring radius={1.92} ticks={72} arc={0.8} glow="#ffb000" />
         </group>
         <group rotation={[0, 0, 0.5]}>
           <group ref={r3}>
@@ -186,7 +186,7 @@ export default function RoboticCore() {
                 <octahedronGeometry args={[0.1]} />
                 <meshStandardMaterial {...STEEL} flatShading />
               </mesh>
-              <Glow size={0.45} opacity={0.65} color={i % 2 ? '#7de7ff' : '#3b8bff'} />
+              <Glow size={0.45} opacity={0.65} color={i % 2 ? '#ffb000' : '#ff5a1f'} />
             </group>
           );
         })}

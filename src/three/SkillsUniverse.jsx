@@ -67,7 +67,7 @@ function Labels({ labels, focus, mobile }) {
           <div key={g.id}>
             <div ref={register(g.id)} className="invisible absolute top-0 left-0">
               <div
-                className={`absolute top-0 left-0 -translate-x-1/2 translate-y-3 rounded-full border bg-void/85 px-2.5 py-1 font-mono text-[0.56rem] tracking-[0.18em] whitespace-nowrap uppercase transition-opacity duration-500 md:text-[0.62rem] ${exploring ? 'border-dashed border-cyan/60 text-cyan' : 'border-electric/40 text-ice'}`}
+                className={`absolute top-0 left-0 -translate-x-1/2 translate-y-3 rounded-md border bg-paper/85 px-2.5 py-1 font-mono text-[0.56rem] tracking-[0.18em] whitespace-nowrap uppercase transition-opacity duration-500 md:text-[0.62rem] ${exploring ? 'border-dashed border-explore/60 text-explore' : 'border-accent/40 text-ink'}`}
                 style={{ opacity: dimmed ? (mobile ? 0 : 0.2) : 1 }}
               >
                 {g.label}
@@ -76,7 +76,7 @@ function Labels({ labels, focus, mobile }) {
             {g.items.map((name) => (
               <div key={name} ref={register(`${g.id}:${name}`)} className="invisible absolute top-0 left-0">
                 <div
-                  className={`absolute top-0 left-0 -translate-x-1/2 -translate-y-[calc(100%+0.4rem)] rounded-md px-1.5 py-0.5 text-[0.68rem] whitespace-nowrap transition-opacity duration-500 ${exploring ? 'text-cyan' : 'text-ice'} ${focused ? 'border border-white/15 bg-void/85 md:text-sm' : 'bg-void/50'}`}
+                  className={`absolute top-0 left-0 -translate-x-1/2 -translate-y-[calc(100%+0.4rem)] rounded-md px-1.5 py-0.5 text-[0.68rem] whitespace-nowrap transition-opacity duration-500 ${exploring ? 'text-explore' : 'text-ink'} ${focused ? 'border border-ink/15 bg-paper/85 md:text-sm' : 'bg-paper/50'}`}
                   style={{ opacity: (mobile ? focused : !dimmed) ? 1 : 0 }}
                 >
                   {name}
@@ -179,11 +179,11 @@ function Universe({ focus, mobile, labels }) {
           <group ref={hub}>
             <mesh>
               <icosahedronGeometry args={[0.55, 1]} />
-              <meshBasicMaterial color="#3b8bff" wireframe transparent opacity={focus ? 0.2 : 0.55} />
+              <meshBasicMaterial color="#ff5a1f" wireframe transparent opacity={focus ? 0.2 : 0.55} />
             </mesh>
             <mesh>
               <icosahedronGeometry args={[0.27, 0]} />
-              <meshStandardMaterial color="#aebcd4" metalness={0.95} roughness={0.2} flatShading />
+              <meshStandardMaterial color="#c8c2ba" metalness={0.95} roughness={0.2} flatShading />
             </mesh>
           </group>
           <Glow size={2.6} opacity={0.4} />

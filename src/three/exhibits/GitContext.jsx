@@ -39,13 +39,13 @@ function Fragment({ text, pos, accent, index }) {
   const ref = useRef();
   const energy = useEnergy();
   const map = useCanvasTexture(384, 176, (g, w, h) => {
-    g.fillStyle = 'rgba(12,20,44,0.8)';
+    g.fillStyle = 'rgba(24,26,12,0.8)';
     g.fillRect(0, 0, w, h);
     g.fillStyle = accent;
     g.fillRect(0, 0, 5, h);
     g.font = '500 29px "JetBrains Mono Variable", monospace';
     text.forEach((line, i) => {
-      g.fillStyle = i === 0 ? '#eef4ff' : '#9fb8ee';
+      g.fillStyle = i === 0 ? '#fbf8f2' : '#eeb99f';
       g.fillText(line, 26, 52 + i * 46);
     });
   }, [accent]);
@@ -100,7 +100,7 @@ export default function GitContext({ accent }) {
       <group ref={graph}>
         <instancedMesh ref={mesh} args={[null, null, nodes.length]}>
           <sphereGeometry args={[0.036, 12, 12]} />
-          <meshBasicMaterial color="#d3defe" />
+          <meshBasicMaterial color="#2f4600" />
         </instancedMesh>
         <lineSegments ref={lines}>
           <bufferGeometry>

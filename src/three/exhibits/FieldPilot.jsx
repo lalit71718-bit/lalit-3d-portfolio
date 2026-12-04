@@ -21,7 +21,7 @@ function Glyph({ shape, accent }) {
     return (
       <mesh>
         <icosahedronGeometry args={[0.2, 0]} />
-        <meshStandardMaterial color="#0b3550" emissive={accent} emissiveIntensity={1.8} flatShading />
+        <meshStandardMaterial color="#4a1a06" emissive={accent} emissiveIntensity={1.8} flatShading />
       </mesh>
     );
   return (
@@ -68,7 +68,7 @@ function Node({ p, shape, accent, index }) {
 export default function FieldPilot({ accent }) {
   const board = useCanvasTexture(1024, 640, (g, w, h) => {
     const rnd = seeded(97);
-    g.strokeStyle = 'rgba(100,180,255,0.14)';
+    g.strokeStyle = 'rgba(255,150,80,0.14)';
     g.lineWidth = 1;
     for (let x = 0; x <= w; x += 48) g.strokeRect(x, 0, 0.5, h);
     for (let y = 0; y <= h; y += 48) g.strokeRect(0, y, w, 0.5);

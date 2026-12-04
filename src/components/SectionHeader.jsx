@@ -8,7 +8,7 @@ export default function SectionHeader({ code, title, children, id }) {
         <h2 id={id} className="headline metal-text mt-5 pb-1">{title}</h2>
       </Reveal>
       {children && (
-        <Reveal delay={0.16} className="mt-6 max-w-2xl text-base leading-relaxed text-steel md:text-lg">
+        <Reveal delay={0.16} className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
           {children}
         </Reveal>
       )}

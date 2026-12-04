@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { createContext, useContext, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
@@ -16,21 +16,24 @@ if (typeof window !== 'undefined') {
   );
 }
 
+/** Additive light only reads on dark rooms; on the ivory studio we blend normally. */
+export const DarkRoom = createContext(false);
+
 /** Frame-rate independent smoothing factor. */
 export const ease = (rate, dt) => 1 - Math.exp(-rate * Math.min(dt, 0.1));
 
 /** Studio lighting with a procedural environment map: no downloaded HDRs. */
-export function Studio({ accent = '#3b8bff' }) {
+export function Studio({ accent = '#ff5a1f' }) {
   return (
     <>
       <ambientLight intensity={0.35} />
-      <directionalLight position={[4, 6, 5]} intensity={1.6} color="#e6efff" />
+      <directionalLight position={[4, 6, 5]} intensity={1.6} color="#f9f4ec" />
       <directionalLight position={[-6, -2, -4]} intensity={1.4} color={accent} />
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 2]} scale={[8, 1.4, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1.6} position={[-5, 0, 1]} scale={[1, 6, 1]} color="#9fc4ff" target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.6} position={[-5, 0, 1]} scale={[1, 6, 1]} color="#e7d5b7" target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={2.4} position={[5, 1, -1]} scale={[0.6, 5, 1]} color={accent} target={[0, 0, 0]} />
-        <Lightformer form="ring" intensity={1.2} position={[1, -2, 5]} scale={2} color="#7de7ff" target={[0, 0, 0]} />
+        <Lightformer form="ring" intensity={1.2} position={[1, -2, 5]} scale={2} color="#ffb000" target={[0, 0, 0]} />
       </Environment>
     </>
   );
@@ -53,10 +56,11 @@ export function glowTexture() {
   return sprite;
 }
 
-export function Glow({ color = '#3b8bff', size = 3, opacity = 0.6, ...props }) {
+export function Glow({ color = '#ff5a1f', size = 3, opacity = 0.6, ...props }) {
+  const dark = useContext(DarkRoom);
   return (
     <sprite scale={[size, size, 1]} {...props}>
-      <spriteMaterial map={glowTexture()} color={color} transparent opacity={opacity} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <spriteMaterial map={glowTexture()} color={color} transparent opacity={dark ? opacity : opacity * 0.55} depthWrite={false} blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending} />
     </sprite>
   );
 }
@@ -67,8 +71,9 @@ export const seeded = (seed) => () => {
   return (seed - 1) / 2147483646;
 };
 
-export function Particles({ count = 400, radius = [2.6, 5], size = 0.035, color = '#7de7ff', speed = 0.03, opacity = 0.75 }) {
+export function Particles({ count = 400, radius = [2.6, 5], size = 0.035, color = '#cc3f08', speed = 0.03, opacity = 0.75 }) {
   const ref = useRef();
+  const dark = useContext(DarkRoom);
   const positions = useMemo(() => {
     const rnd = seeded(count * 13 + 7);
     const arr = new Float32Array(count * 3);
@@ -90,7 +95,7 @@ export function Particles({ count = 400, radius = [2.6, 5], size = 0.035, color 
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={size} map={glowTexture()} color={color} transparent opacity={opacity} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
+      <pointsMaterial size={size} map={glowTexture()} color={color} transparent opacity={opacity} depthWrite={false} blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending} sizeAttenuation />
     </points>
   );
 }

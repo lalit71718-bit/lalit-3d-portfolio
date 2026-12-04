@@ -41,15 +41,15 @@ export default function Cursor() {
     <div className="pointer-events-none fixed inset-0 z-[100]" aria-hidden="true">
       <motion.div className="absolute top-0 left-0" style={{ x: rx, y: ry }}>
         <motion.div
-          className="flex items-center justify-center rounded-full border border-cyan/60 font-mono text-[0.6rem] tracking-[0.2em] text-ice uppercase"
-          animate={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, backgroundColor: mode.label ? 'rgba(59,139,255,0.28)' : 'rgba(59,139,255,0)' }}
+          className="flex items-center justify-center rounded-full border border-signal/60 font-mono text-[0.6rem] tracking-[0.2em] text-ink uppercase"
+          animate={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, backgroundColor: mode.label ? 'rgba(255,90,31,0.28)' : 'rgba(255,90,31,0)' }}
           transition={{ type: 'spring', stiffness: 300, damping: 24 }}
         >
           {mode.label}
         </motion.div>
       </motion.div>
       <motion.div className="absolute top-0 left-0" style={{ x, y }}>
-        {!mode.label && <div className="-mt-[3px] -ml-[3px] h-1.5 w-1.5 rounded-full bg-ice" />}
+        {!mode.label && <div className="-mt-[3px] -ml-[3px] h-1.5 w-1.5 rounded-full bg-ink" />}
       </motion.div>
     </div>
   );

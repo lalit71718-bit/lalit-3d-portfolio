@@ -7,8 +7,8 @@ import { Glow } from '../common';
 export const EnergyContext = createContext({ current: { level: 0, time: 0 } });
 export const useEnergy = () => useContext(EnergyContext);
 
-export const METAL = { color: '#8d9bb2', metalness: 0.95, roughness: 0.3 };
-export const DARK = { color: '#151d2a', metalness: 0.85, roughness: 0.38 };
+export const METAL = { color: '#a6a199', metalness: 0.95, roughness: 0.3 };
+export const DARK = { color: '#6b6358', metalness: 0.65, roughness: 0.38 };
 
 /** A connector curve with signal pulses travelling along it. */
 export function Link({ from, to, bend = [0, 0.5, 0], color, offset = 0, pulses = 1, opacity = 0.35 }) {
@@ -38,7 +38,7 @@ export function Link({ from, to, bend = [0, 0.5, 0], color, offset = 0, pulses =
         <group key={i} ref={(el) => { dots.current[i] = el; }}>
           <mesh>
             <sphereGeometry args={[0.032, 10, 10]} />
-            <meshBasicMaterial color="#e8fbff" />
+            <meshBasicMaterial color="#16130f" />
           </mesh>
           <Glow color={color} size={0.36} opacity={0.85} />
         </group>

@@ -38,7 +38,7 @@ export const projects = [
     url: 'https://campus-cast-bay.vercel.app/dashboard',
     linkLabel: 'Open live project',
     host: 'campus-cast-bay.vercel.app',
-    accent: '#4d8dff',
+    accent: '#a85d00',
     shot: { src: '/shots/campuscast.webp', caption: 'CampusCast sign-in screen' },
     exhibit: 'A floating digital campus with interconnected information panels and light architectural forms.',
   },
@@ -53,7 +53,7 @@ export const projects = [
     url: 'https://lnkd.in/gA_aEhnf',
     linkLabel: 'Open project link',
     host: 'lnkd.in/gA_aEhnf',
-    accent: '#38cfff',
+    accent: '#cc3f08',
     exhibit: 'An automation console where workflow nodes pass signals to one another.',
   },
   {
@@ -67,7 +67,7 @@ export const projects = [
     url: 'https://gitcontext-livid.vercel.app/login',
     linkLabel: 'Open live project',
     host: 'gitcontext-livid.vercel.app',
-    accent: '#8aa8ff',
+    accent: '#4d7300',
     shot: { src: '/shots/gitcontext.webp', caption: 'GitContext log-in screen' },
     exhibit: 'A code universe: a knowledge graph with retrieval paths lighting up around floating code fragments.',
   },
@@ -82,7 +82,7 @@ export const projects = [
     url: 'https://verishield-ai-web.vercel.app/meetingguard.html',
     linkLabel: 'Open live project',
     host: 'verishield-ai-web.vercel.app',
-    accent: '#5ff0e0',
+    accent: '#067a5c',
     shot: { src: '/shots/truthlens.webp', caption: 'Meeting Guard page, shown on the site as VeriShield AI' },
     exhibit: 'A verification chamber that sweeps a scanning plane through layers of visual data.',
   },
@@ -91,19 +91,19 @@ export const projects = [
 // `state: 'working'` = technologies Lalit has worked with.
 // `state: 'exploring'` = technologies Lalit wants to learn.
 export const skillGroups = [
-  { id: 'programming', label: 'Programming', color: '#4d8dff', items: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'HTML', 'CSS'] },
-  { id: 'frontend', label: 'Frontend', color: '#38cfff', items: ['React.js', 'Tailwind CSS'] },
-  { id: 'backend', label: 'Backend', color: '#8aa8ff', items: ['Node.js', 'Express.js', 'REST APIs'] },
-  { id: 'databases', label: 'Databases', color: '#6fb7ff', items: ['MongoDB', 'PostgreSQL', 'Supabase'] },
-  { id: 'ai', label: 'AI & Machine Learning', color: '#5ff0e0', items: ['Machine Learning', 'NLP', 'RAG', 'LLMs', 'Embeddings', 'Semantic Search'] },
-  { id: 'tools', label: 'Tools & Platforms', color: '#a9bcd8', items: ['Git', 'GitHub', 'VS Code', 'Vercel', 'Render'] },
+  { id: 'programming', label: 'Programming', color: '#cc3f08', items: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'HTML', 'CSS'] },
+  { id: 'frontend', label: 'Frontend', color: '#a85d00', items: ['React.js', 'Tailwind CSS'] },
+  { id: 'backend', label: 'Backend', color: '#a8492a', items: ['Node.js', 'Express.js', 'REST APIs'] },
+  { id: 'databases', label: 'Databases', color: '#7d6031', items: ['MongoDB', 'PostgreSQL', 'Supabase'] },
+  { id: 'ai', label: 'AI & Machine Learning', color: '#4d7300', items: ['Machine Learning', 'NLP', 'RAG', 'LLMs', 'Embeddings', 'Semantic Search'] },
+  { id: 'tools', label: 'Tools & Platforms', color: '#4f4a42', items: ['Git', 'GitHub', 'VS Code', 'Vercel', 'Render'] },
 ];
 
 // Computer Vision is shown as "exploring": it is named as an area Lalit wants to grow into.
 export const exploringGroup = {
   id: 'exploring',
   label: 'Exploring Next',
-  color: '#7de7ff',
+  color: '#067a5c',
   items: ['Computer Vision', 'ROS', 'OpenCV', 'Arduino', 'Raspberry Pi', 'Embedded Systems', 'Autonomous Navigation'],
 };
 

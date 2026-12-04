@@ -9,7 +9,7 @@ export default function Warp({ target, label }) {
           {[0, 1, 2, 3, 4].map((i) => (
             <motion.div
               key={i}
-              className="absolute inset-y-0 border-r border-electric/25 bg-graphite"
+              className="absolute inset-y-0 border-r border-accent/25 bg-panel"
               style={{ left: `${i * 20}%`, width: '20.2%' }}
               initial={{ scaleY: 0, originY: 0 }}
               animate={{ scaleY: 1, originY: 0 }}

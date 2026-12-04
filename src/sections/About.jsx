@@ -41,14 +41,14 @@ export default function About() {
                 {profile.name}
               </h2>
             </Reveal>
-            <Reveal delay={0.2} className="mt-6 border-l border-electric/50 pl-4 text-sm leading-relaxed text-steel">
+            <Reveal delay={0.2} className="mt-6 border-l border-accent/50 pl-4 text-sm leading-relaxed text-muted">
               AI &amp; ML student.<br />Software builder.<br />Robotics learner by curiosity.
             </Reveal>
           </div>
 
           <div className="lg:col-span-9">
             <ScrollWords text={about.lead} className="font-display text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[1.12] font-medium tracking-[-0.025em]" />
-            <div className="mt-12 grid gap-8 text-base leading-relaxed text-steel md:grid-cols-2 md:text-lg">
+            <div className="mt-12 grid gap-8 text-base leading-relaxed text-muted md:grid-cols-2 md:text-lg">
               {about.body.map((t, i) => (
                 <Reveal key={i} delay={i * 0.1} as="p">{t}</Reveal>
               ))}
@@ -60,17 +60,17 @@ export default function About() {
           {tracks.map((t, i) => {
             const future = i === 1;
             return (
-              <Reveal key={t.title} delay={i * 0.12} className={`rounded-3xl p-7 md:p-9 ${future ? 'border border-dashed border-cyan/30' : 'glass'}`}>
+              <Reveal key={t.title} delay={i * 0.12} className={`rounded-lg p-7 md:p-9 ${future ? 'border border-dashed border-signal/30' : 'glass'}`}>
                 <div className="flex items-center gap-3">
-                  <span className={`h-2 w-2 rotate-45 ${future ? 'border border-cyan' : 'bg-electric'}`} />
+                  <span className={`h-2 w-2 rotate-45 ${future ? 'border border-signal' : 'bg-accent'}`} />
                   <span className="eyebrow">{t.state}</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl md:text-3xl">{t.title}</h3>
                 <ul className="mt-6">
                   {t.items.map((it, n) => (
-                    <li key={it} className="flex justify-between border-t border-white/8 py-3 text-sm">
+                    <li key={it} className="flex justify-between border-t border-ink/8 py-3 text-sm">
                       {it}
-                      <span className="font-mono text-xs text-steel">{future ? '→' : '●'} 0{n + 1}</span>
+                      <span className="font-mono text-xs text-muted">{future ? '→' : '●'} 0{n + 1}</span>
                     </li>
                   ))}
                 </ul>

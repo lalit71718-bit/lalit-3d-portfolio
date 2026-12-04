@@ -26,7 +26,7 @@ function Panel({ pos, rot, seed, accent, index }) {
   const energy = useEnergy();
   const map = useCanvasTexture(256, 176, (g, w, h) => {
     const rnd = seeded(seed);
-    g.fillStyle = 'rgba(14,30,58,0.82)';
+    g.fillStyle = 'rgba(36,25,12,0.82)';
     g.fillRect(0, 0, w, h);
     g.strokeStyle = accent;
     g.lineWidth = 3;
@@ -35,10 +35,10 @@ function Panel({ pos, rot, seed, accent, index }) {
     g.beginPath();
     g.arc(28, 28, 10, 0, Math.PI * 2);
     g.fill();
-    g.fillStyle = '#e6f0ff';
+    g.fillStyle = '#f9f4ec';
     g.fillRect(50, 22, 70 + rnd() * 60, 11);
     for (let i = 0; i < 4; i++) {
-      g.fillStyle = `rgba(190,215,255,${0.5 - i * 0.07})`;
+      g.fillStyle = `rgba(245,225,195,${0.5 - i * 0.07})`;
       g.fillRect(18, 62 + i * 22, 100 + rnd() * 118, 7);
     }
     g.fillStyle = accent;
@@ -81,7 +81,7 @@ function Building({ x, z, w, h, d, accent, index }) {
       </mesh>
       <mesh ref={lamp} position={[0, h * 0.55, d / 2 + 0.006]}>
         <planeGeometry args={[w * 0.7, 0.045]} />
-        <meshBasicMaterial color="#cfe4ff" transparent opacity={0.4} />
+        <meshBasicMaterial color="#f3eadb" transparent opacity={0.4} />
       </mesh>
     </group>
   );

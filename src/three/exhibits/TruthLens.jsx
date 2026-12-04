@@ -57,8 +57,8 @@ const fragmentShader = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
-    vec3 c = mix(uColor * 0.75, vec3(0.92, 1.0, 1.0), vHit);
-    float a = (0.14 + vFront * 0.55 + uLevel * 0.12) + vHit * 0.8;
+    vec3 c = mix(uColor, vec3(0.02, 0.1, 0.08), vHit);
+    float a = (0.22 + vFront * 0.68 + uLevel * 0.12) + vHit * 0.8;
     gl_FragColor = vec4(c, a * smoothstep(0.5, 0.15, d));
   }
 `;
@@ -108,18 +108,18 @@ export default function TruthLens({ accent }) {
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[positions, 3]} />
           </bufferGeometry>
-          <shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+          <shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} />
         </points>
       </group>
 
       <group ref={scanner}>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[1.5, 1.54, 72]} />
-          <meshBasicMaterial color="#e5fffc" transparent opacity={0.9} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#067a5c" transparent opacity={0.9} side={THREE.DoubleSide} />
         </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[1.5, 72]} />
-          <meshBasicMaterial color={accent} transparent opacity={0.09} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial color={accent} transparent opacity={0.09} side={THREE.DoubleSide} depthWrite={false} />
         </mesh>
         {[-1.58, 1.58].map((x) => (
           <group key={x} position={[x, 0, 0]}>
