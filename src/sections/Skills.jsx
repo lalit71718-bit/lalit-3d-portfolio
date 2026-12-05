@@ -67,11 +67,11 @@ export default function Skills() {
         <Reveal className={`rounded-lg border border-dashed p-6 transition-colors md:p-8 ${focus === 'exploring' ? 'border-explore' : 'border-explore/30'}`}>
           <h3 className="flex flex-wrap items-center justify-between gap-2 font-display text-lg">
             {exploringGroup.label}
-            <span className="font-mono text-[0.6rem] tracking-[0.2em] text-explore uppercase">Learning interests, not yet claimed skills</span>
+            <span className="font-mono text-[0.6rem] tracking-[0.2em] text-ink uppercase">Learning interests, not yet claimed skills</span>
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {exploringGroup.items.map((s) => (
-              <li key={s} className="rounded-lg border border-dashed border-explore/35 px-3 py-1.5 text-sm text-explore">{s}</li>
+              <li key={s} className="rounded-lg border border-dashed border-explore/35 px-3 py-1.5 text-sm text-ink">{s}</li>
             ))}
           </ul>
         </Reveal>

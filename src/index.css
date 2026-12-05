@@ -6,8 +6,8 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --color-paper: #ece6da;
   --color-panel: #e0d8c8;
-  --color-muted: #575045;
-  --color-ink: #16130f;
+  --color-muted: #000000;
+  --color-ink: #000000;
   --color-accent: #cc3f08;
   --color-signal: #9a4a00;
   --color-explore: #066b52;
@@ -57,7 +57,7 @@ section:focus {
     font-size: 0.7rem;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--color-signal);
+    color: var(--color-ink);
   }
 
   .headline {

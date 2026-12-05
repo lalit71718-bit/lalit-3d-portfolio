@@ -38,10 +38,10 @@ export default function Hero({ started, onNavigate }) {
 
         <h1 id="hero-title" className="mt-5 font-display text-[clamp(2.6rem,min(8vw,13svh),7.2rem)] leading-[0.9] font-semibold tracking-[-0.045em]">
           <motion.span {...enter(0.2)} className="metal-text block pb-1">{profile.firstLine} </motion.span>
-          <motion.span {...enter(0.32)} className="block pb-2 text-accent">{profile.lastLine}</motion.span>
+          <motion.span {...enter(0.32)} className="metal-text block pb-2">{profile.lastLine}</motion.span>
         </h1>
 
-        <motion.ul {...enter(0.46)} className="mt-4 flex flex-col gap-1.5 font-mono text-[0.7rem] tracking-[0.2em] text-ink/80">
+        <motion.ul {...enter(0.46)} className="mt-4 flex flex-col gap-1.5 font-mono text-[0.7rem] tracking-[0.2em] text-ink">
           {profile.roles.map((r) => (
             <li key={r} className="flex items-center gap-2.5">
               <span className="h-1 w-1 rotate-45 bg-accent" />
@@ -57,7 +57,7 @@ export default function Hero({ started, onNavigate }) {
         <motion.div {...enter(0.74)} className="mt-7 flex flex-wrap gap-3">
           <button
             onClick={() => onNavigate('projects')}
-            className="group pointer-events-auto flex items-center gap-3 rounded-md bg-accent py-3.5 pr-5 pl-6 text-sm font-semibold text-white transition hover:bg-ink"
+            className="group pointer-events-auto flex items-center gap-3 rounded-md bg-[#ff5a1f] py-3.5 pr-5 pl-6 text-sm font-semibold text-ink transition hover:bg-[#ffb000]"
           >
             Explore My Projects
             <ArrowDownRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:translate-y-0.5" />

@@ -85,7 +85,7 @@ export default function RoboticsLab() {
                   <li key={j.key}>
                     <label htmlFor={`joint-${j.key}`} className="flex justify-between font-mono text-xs">
                       <span className="text-muted">{j.label}</span>
-                      <span ref={(el) => { readouts.current[j.key] = el; }} className="text-signal tabular-nums">{HOME_POSE[j.key]}°</span>
+                      <span ref={(el) => { readouts.current[j.key] = el; }} className="text-ink tabular-nums">{HOME_POSE[j.key]}°</span>
                     </label>
                     {/* Uncontrolled: the 3D loop writes live values straight to the DOM. */}
                     <input

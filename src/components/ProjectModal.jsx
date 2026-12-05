@@ -82,9 +82,9 @@ export default function ProjectModal({ project, onClose, onSelect }) {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.25, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="eyebrow" style={{ color: project.accent }}>Project {project.index} · {project.kind}</div>
+          <div className="eyebrow">Project {project.index} · {project.kind}</div>
           <h3 id="modal-title" className="headline metal-text mt-4 pb-2">{project.name}</h3>
-          <p className="mt-6 text-lg leading-relaxed text-ink/85">{project.description}</p>
+          <p className="mt-6 text-lg leading-relaxed text-ink">{project.description}</p>
 
           <ProjectShot project={project} className="mt-8" />
 

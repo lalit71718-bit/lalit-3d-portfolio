@@ -67,7 +67,7 @@ function Labels({ labels, focus, mobile }) {
           <div key={g.id}>
             <div ref={register(g.id)} className="invisible absolute top-0 left-0">
               <div
-                className={`absolute top-0 left-0 -translate-x-1/2 translate-y-3 rounded-md border bg-paper/85 px-2.5 py-1 font-mono text-[0.56rem] tracking-[0.18em] whitespace-nowrap uppercase transition-opacity duration-500 md:text-[0.62rem] ${exploring ? 'border-dashed border-explore/60 text-explore' : 'border-accent/40 text-ink'}`}
+                className={`absolute top-0 left-0 -translate-x-1/2 translate-y-3 rounded-md border bg-paper/85 px-2.5 py-1 font-mono text-[0.56rem] tracking-[0.18em] whitespace-nowrap uppercase transition-opacity duration-500 md:text-[0.62rem] ${exploring ? 'border-dashed border-explore/60 text-ink' : 'border-accent/40 text-ink'}`}
                 style={{ opacity: dimmed ? (mobile ? 0 : 0.2) : 1 }}
               >
                 {g.label}
@@ -76,7 +76,7 @@ function Labels({ labels, focus, mobile }) {
             {g.items.map((name) => (
               <div key={name} ref={register(`${g.id}:${name}`)} className="invisible absolute top-0 left-0">
                 <div
-                  className={`absolute top-0 left-0 -translate-x-1/2 -translate-y-[calc(100%+0.4rem)] rounded-md px-1.5 py-0.5 text-[0.68rem] whitespace-nowrap transition-opacity duration-500 ${exploring ? 'text-explore' : 'text-ink'} ${focused ? 'border border-ink/15 bg-paper/85 md:text-sm' : 'bg-paper/50'}`}
+                  className={`absolute top-0 left-0 -translate-x-1/2 -translate-y-[calc(100%+0.4rem)] rounded-md px-1.5 py-0.5 text-[0.68rem] whitespace-nowrap transition-opacity duration-500 text-ink ${focused ? 'border border-ink/15 bg-paper/85 md:text-sm' : 'bg-paper/50'}`}
                   style={{ opacity: (mobile ? focused : !dimmed) ? 1 : 0 }}
                 >
                   {name}

@@ -65,7 +65,7 @@ function Exhibit({ project, flip, paused, onOpen }) {
       </div>
 
       <Reveal className={`relative lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <div className="eyebrow flex items-center gap-3" style={{ color: project.accent }}>
+        <div className="eyebrow flex items-center gap-3">
           <span>{project.index}</span>
           <span className="h-px transition-all duration-500" style={{ width: hover ? 56 : 24, background: project.accent }} />
           <span>{project.kind}</span>
@@ -74,7 +74,7 @@ function Exhibit({ project, flip, paused, onOpen }) {
           {project.name}
         </h3>
 
-        <motion.p className="mt-5 max-w-lg leading-relaxed text-muted" initial={false} animate={{ color: on ? '#2c2821' : '#575045' }}>
+        <motion.p className="mt-5 max-w-lg leading-relaxed text-muted" initial={false} animate={{ color: '#000000' }}>
           {project.description}
         </motion.p>
 
@@ -100,8 +100,8 @@ function Exhibit({ project, flip, paused, onOpen }) {
             className="group flex items-center gap-3 rounded-md border px-6 py-3.5 text-sm font-semibold transition-all duration-500"
             style={{
               borderColor: project.accent,
-              background: on ? project.accent : 'transparent',
-              color: on ? '#ffffff' : '#16130f',
+              background: on ? `${project.accent}2e` : 'transparent',
+              color: '#000000',
               boxShadow: hover ? `0 0 40px -8px ${project.accent}` : 'none',
             }}
           >
@@ -132,7 +132,7 @@ export default function Projects() {
         <nav aria-label="Projects" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ink/8 bg-ink/8 md:grid-cols-4">
           {projects.map((p) => (
             <button key={p.id} onClick={() => setSelected(p)} className="group bg-panel px-5 py-4 text-left transition hover:bg-[#fffbf3]">
-              <span className="font-mono text-[0.65rem]" style={{ color: p.accent }}>{p.index}</span>
+              <span className="font-mono text-[0.65rem] text-ink">{p.index}</span>
               <span className="mt-1 flex items-center justify-between font-display text-base">
                 {p.name}
                 <Maximize2 className="h-3.5 w-3.5 text-muted opacity-0 transition group-hover:opacity-100" />

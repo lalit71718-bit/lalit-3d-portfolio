@@ -34,7 +34,7 @@ export default function Nav({ onNavigate }) {
       <header className="fixed inset-x-0 top-3 z-40 px-3 md:top-5">
         <nav aria-label="Primary" className="glass mx-auto flex max-w-5xl items-center justify-between rounded-md bg-paper/50! py-2 pr-2 pl-5">
           <a href="#home" onClick={(e) => go(e, 'home')} className="font-display text-sm font-semibold tracking-[0.22em]" aria-label="Back to top">
-            LKS<span className="text-accent">.</span>
+            LKS<span>.</span>
           </a>
           <ul className="hidden items-center md:flex">
             {sections.map((s) => (

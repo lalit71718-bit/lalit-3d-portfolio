@@ -62,7 +62,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:rounded-lg focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">
         Skip to projects
       </a>
       <AnimatePresence>{loading && <Loader key="loader" ready={ready} onDone={done} />}</AnimatePresence>
